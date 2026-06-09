@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Biodata — M. Putra Ramadan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F5F7FA;
+      --white:     #FFFFFF;
+      --border:    #E4E8F0;
+      --accent:    #2563EB;
+      --accent-lt: #EEF4FF;
+      --accent2:   #0EA5E9;
+      --text:      #111827;
+      --sub:       #374151;
+      --muted:     #9CA3AF;
+      --radius:    16px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 400;
+      min-height: 100vh;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 48px 20px 80px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 660px;
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 4px 24px rgba(0,0,0,.06);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 40px 40px 32px;
+      background: linear-gradient(135deg, #1D4ED8 0%, #0EA5E9 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -40px; right: -40px;
+      width: 220px; height: 220px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.07);
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -60px; left: 30px;
+      width: 160px; height: 160px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.05);
+    }
+
+    .hero-inner {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .avatar {
+      width: 88px; height: 88px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.2);
+      border: 3px solid rgba(255,255,255,.5);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      flex-shrink: 0;
+      letter-spacing: -1px;
+    }
+
+    .hero-text { flex: 1; }
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.7);
+      margin-bottom: 6px;
+    }
+    .hero-name {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 6px;
+    }
+    .hero-sub {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,.75);
+      line-height: 1.5;
+    }
+
+    .hero-badges {
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 22px;
+    }
+    .hbadge {
+      background: rgba(255,255,255,.15);
+      border: 1px solid rgba(255,255,255,.25);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* ── BODY ── */
+    .body { padding: 0 40px 40px; }
+
+    .section { margin-top: 32px; }
+
+    .section-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* ── INFO GRID ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .info-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .info-item.full { grid-column: span 2; }
+    .info-key {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .info-val {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    /* ── PENDIDIKAN ── */
+    .timeline { display: flex; flex-direction: column; gap: 0; }
+
+    .tl-item {
+      display: flex;
+      gap: 16px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .tl-item:last-child { border-bottom: none; }
+
+    .tl-dot-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding-top: 4px;
+    }
+    .tl-dot {
+      width: 36px; height: 36px;
+      border-radius: 10px;
+      background: var(--accent-lt);
+      border: 1.5px solid #BFDBFE;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+    .tl-line {
+      width: 1px;
+      flex: 1;
+      background: var(--border);
+      margin-top: 6px;
+    }
+    .tl-item:last-child .tl-line { display: none; }
+
+    .tl-content { flex: 1; padding-bottom: 4px; }
+    .tl-school {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .tl-detail {
+      font-size: 0.78rem;
+      color: var(--sub);
+      margin-top: 2px;
+    }
+    .tl-year {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 4px;
+      display: inline-block;
+      background: var(--accent-lt);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* ── KONTAK ── */
+    .contact-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      text-decoration: none;
+      color: var(--text);
+      transition: border-color .18s, box-shadow .18s;
+    }
+    .contact-row:hover {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37,99,235,.08);
+    }
+
+    .contact-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--accent-lt);
+      border: 1px solid #BFDBFE;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .contact-val {
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 520px) {
+      .hero, .body { padding-left: 22px; padding-right: 22px; }
+      .hero-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
+      .hero-name { font-size: 1.5rem; }
+      .info-grid { grid-template-columns: 1fr; }
+      .info-item.full { grid-column: span 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="avatar">MP</div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">Biodata Pribadi</div>
+        <div class="hero-name">M. Putra Ramadan</div>
+        <div class="hero-sub">Mahasiswa Teknik Informatika &mdash; UNISKA Banjarmasin</div>
+      </div>
+    </div>
+    <div class="hero-badges">
+      <span class="hbadge">🎓 Teknik Informatika</span>
+      <span class="hbadge">📍 Banjarmasin</span>
+      <span class="hbadge">🕌 Islam</span>
+    </div>
+  </div>
+
+  <div class="body">
+
+    <!-- DATA DIRI -->
+    <div class="section">
+      <div class="section-title">Data Diri</div>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-key">Nama Lengkap</div>
+          <div class="info-val">M. Putra Ramadan</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Tempat, Tgl Lahir</div>
+          <div class="info-val">Banjarmasin, 20 Oktober 2005</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Jenis Kelamin</div>
+          <div class="info-val">Laki-laki</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Agama</div>
+          <div class="info-val">Islam</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Kewarganegaraan</div>
+          <div class="info-val">Indonesia</div>
+        </div>
+        <div class="info-item">
+          <div class="info-key">Status</div>
+          <div class="info-val">Belum Menikah</div>
+        </div>
+        <div class="info-item full">
+          <div class="info-key">Alamat</div>
+          <div class="info-val">Komp. Green Yakin, Banjarmasin, Kalimantan Selatan</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PENDIDIKAN -->
+    <div class="section">
+      <div class="section-title">Riwayat Pendidikan</div>
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot-col">
+            <div class="tl-dot">🎓</div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-school">Universitas Islam Kalimantan (UNISKA) MAB</div>
+            <div class="tl-detail">S1 Teknik Informatika — Kelas 4E Reguler</div>
+            <span class="tl-year">2023 – Sekarang</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot-col">
+            <div class="tl-dot">🏫</div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-school">SMA Negeri 1 Banjarmasin</div>
+            <div class="tl-detail">Jurusan IPA</div>
+            <span class="tl-year">2020 – 2023</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot-col">
+            <div class="tl-dot">🏫</div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-school">SMP Negeri 1 Banjarmasin</div>
+            <div class="tl-detail">–</div>
+            <span class="tl-year">2017 – 2020</span>
+          </div>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot-col">
+            <div class="tl-dot">🏫</div>
+            <div class="tl-line"></div>
+          </div>
+          <div class="tl-content">
+            <div class="tl-school">SD Negeri Banjarmasin</div>
+            <div class="tl-detail">–</div>
+            <span class="tl-year">2011 – 2017</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- KONTAK -->
+    <div class="section">
+      <div class="section-title">Kontak</div>
+      <div class="contact-list">
+        <a class="contact-row" href="tel:+6208123456789">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">WhatsApp / Telepon</div>
+            <div class="contact-val">0812-3456-789</div>
+          </div>
+        </a>
+        <a class="contact-row" href="mailto:putraebew@gmail.com">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">putraebew@gmail.com</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer">© 2025 M. Putra Ramadan &mdash; Banjarmasin</div>
+
+  </div>
+</div>
+
+</body>
+</html>
